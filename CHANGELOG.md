@@ -6,6 +6,7 @@ Notable changes to Fugu, newest first. Versions follow [semantic versioning](htt
 
 ### Added
 
+- A drink's glass draws a thin line (stroked in `currentColor`) along the drink's top, between the glass walls, so a pale top band such as cream shows where it ends.
 - A `punch` fill for a drink's glass: a gradient from juice at the top to grenadine red at the bottom (`--fugu-kit-punch`, `--fugu-kit-punch-bottom`; a site's `--kit-punch` and `--kit-punch-bottom` win). A `water` fill too (`--fugu-kit-water`).
 - A drink's glass (`glass`, `fill`, `ice`, `garnish`) is drawn on its own page too, in the recipe sidebar under the meta rail (`div.recipe-glass` around the card's `svg.rcard-glass`, at 70×90). Nothing changes for a page without `glass`.
 

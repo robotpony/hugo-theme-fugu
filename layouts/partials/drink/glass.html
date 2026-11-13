@@ -17,8 +17,8 @@
   fill and on are dropped with a warning.
 
   Each glass is a 70x90 box: its outline (stroked in currentColor, with
-  rounded joins), the inside the bands are clipped to, where the drink's
-  top and bottom are, and where its rim's right edge is (for a lemon
+  rounded joins), the inside the bands (and the line along the drink's
+  top) are clipped to, where the drink's top and bottom are, and where its rim's right edge is (for a lemon
   wheel). The clip's id comes from the page, so two cards on one page
   don't share one; the same card twice draws the same clip.
 */}}
@@ -98,6 +98,8 @@
     <rect x="0" y="{{ sub $bottom (mul $h (add $i 1)) }}" width="70" height="{{ $h }}" style="fill:{{ if eq $fill "punch" }}url(#{{ $id }}-punch){{ else }}{{ $fill | safeCSS }}{{ end }}"/>
       {{- end }}
     {{- end }}
+    {{- /* The drink's top edge, so a pale top band (cream) still shows where it ends. */}}
+    <path style="{{ $ink | safeCSS }};stroke-width:1" d="M0 {{ $top }}h70"/>
     {{- if eq $page.Params.garnish "fruit" }}
     <circle cx="{{ sub $cx 7 }}" cy="{{ $mid }}" r="3" style="fill:var(--kit-red, var(--fugu-kit-red))"/>
     <circle cx="{{ add $cx 5 }}" cy="{{ sub $mid 4 }}" r="3" style="fill:var(--kit-yellow, var(--fugu-kit-yellow))"/>
