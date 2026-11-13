@@ -77,6 +77,11 @@
   --fugu-kit-tea: #D7A45C;
   --fugu-kit-wine: #B4535A;
   --fugu-kit-ice: #E6EEF1;
+  /* A glass with no fill, or `fill: water`; and `punch`, juice over a
+   * grenadine red that sinks to the bottom. */
+  --fugu-kit-water: #D5E1E3;
+  --fugu-kit-punch: #F2CB98;
+  --fugu-kit-punch-bottom: #C9403F;
 
   /* Popovers' shadow, and the corners of cards and panels. */
   --fugu-shadow: 0 6px 20px rgba(0, 0, 0, .12);
@@ -127,6 +132,9 @@
   --fugu-kit-tea: #4E3618;
   --fugu-kit-wine: #5A2428;
   --fugu-kit-ice: #2A3236;
+  --fugu-kit-water: #2F3B3E;
+  --fugu-kit-punch: #5C4329;
+  --fugu-kit-punch-bottom: #6E2326;
 
 }
 

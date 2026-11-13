@@ -67,11 +67,11 @@ garnish: nutmeg                # lemon, fruit, nutmeg
 ```
 
 - `glass`: the glass's shape. Without it there's no glass on the card or the page; an unknown one draws none and warns.
-- `fill`: what's in it, bottom to top: `liqueur`, `coffee`, `cream`, `latte`, `tea`, `wine`, `sparkling`, `cola`. An unknown key draws no band and warns; a fourth and on are dropped.
+- `fill`: what's in it, bottom to top: `liqueur`, `coffee`, `cream`, `latte`, `tea`, `wine`, `sparkling`, `cola`, `water`, or `punch` (juice at the top fading to grenadine red at the bottom, where it sinks). Without `fill` the glass holds water, so every glass has a drink in it. An unknown key draws no band and warns (if none is left, it's water); a fourth and on are dropped.
 - `ice`: `true` draws ice cubes in the drink.
 - `garnish`: `lemon` (a wheel on the rim), `fruit` (pieces in the drink), or `nutmeg` (grated on top).
 
-The colours are the site's `--kit-liqueur`, `--kit-cream`, `--kit-latte`, `--kit-tea`, `--kit-wine`, `--kit-ice`, `--kit-yellow-top` (sparkling) and `--sear` (coffee, cola), else Fugu's own (`fugu.css`).
+The colours are the site's `--kit-liqueur`, `--kit-cream`, `--kit-latte`, `--kit-tea`, `--kit-wine`, `--kit-water`, `--kit-punch` and `--kit-punch-bottom`, `--kit-ice`, `--kit-yellow-top` (sparkling) and `--sear` (coffee, cola), else Fugu's own (`fugu.css`).
 
 ## Taxonomy terms
 

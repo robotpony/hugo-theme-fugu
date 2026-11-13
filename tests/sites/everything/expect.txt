@@ -242,3 +242,13 @@ recipes/veg-patties/index.html: !Full entry in the glossary
 index.json: !"permalink":""
 index.json: !Japanese mayonnaise made with egg yolks
 reference/glossary/index.xml: !Kewpie
+
+# Drinks: the glass on the card and in the page's sidebar; a punch fill is a
+# gradient, and a glass without fill draws water.
+recipes/fruit-punch/index.html: class="recipe-glass"
+recipes/fruit-punch/index.html: -punch" x1="0"
+recipes/fruit-punch/index.html: -punch)"
+recipes/ice-water/index.html: class="recipe-glass"
+recipes/ice-water/index.html: var(--fugu-kit-water)
+recipes/plain-rice/index.html: !recipe-glass
+recipes/index.html: class="rcard-glass"

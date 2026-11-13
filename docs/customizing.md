@@ -73,7 +73,7 @@ A principle tag can have its own colour. Its chip and its tag page both carry `p
 
 ### Food colours
 
-The stack diagrams' layers and the drink glasses use fixed food colours, not the scheme's, since a patty should look cooked whatever the site's palette: `--fugu-sear`, `--fugu-sear-fleck` and `--fugu-sear-char` for a patty's top, `--fugu-kit-green`, `-red` and `-yellow` (each with a paler `-top`, plus `--fugu-kit-green-ink`) for the other layers, and `--fugu-kit-liqueur`, `-cream`, `-latte`, `-tea`, `-wine` and `-ice` for drinks. Each has a dark-mode value. To change one, set the short name, `--sear` or `--kit-red`, which wins over Fugu's.
+The stack diagrams' layers and the drink glasses use fixed food colours, not the scheme's, since a patty should look cooked whatever the site's palette: `--fugu-sear`, `--fugu-sear-fleck` and `--fugu-sear-char` for a patty's top, `--fugu-kit-green`, `-red` and `-yellow` (each with a paler `-top`, plus `--fugu-kit-green-ink`) for the other layers, and `--fugu-kit-liqueur`, `-cream`, `-latte`, `-tea`, `-wine`, `-water`, `-punch` (with `-punch-bottom`, the grenadine end of its gradient) and `-ice` for drinks. Each has a dark-mode value. To change one, set the short name, `--sear` or `--kit-red`, which wins over Fugu's.
 
 ### The fugu scheme
 

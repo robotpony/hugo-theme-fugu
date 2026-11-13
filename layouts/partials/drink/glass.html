@@ -5,12 +5,15 @@
   draws it from frontmatter (docs/frontmatter.md, "Drinks"):
 
     glass: mug | wine | highball | rocks | bottle | pitcher
-    fill: [liqueur, coffee, cream]   bottom to top, one to three equal bands
+    fill: [liqueur, coffee, cream]   bottom to top, one to three equal bands;
+                                     none draws water, and punch is a
+                                     juice-to-grenadine gradient
     ice: true                        cubes in the drink
     garnish: lemon | fruit | nutmeg
 
   Outputs nothing for a page without `glass`. An unknown glass draws
-  nothing, and an unknown fill key no band, each with a warning; a fourth
+  nothing, and an unknown fill key no band (water if none is left),
+  each with a warning; a fourth
   fill and on are dropped with a warning.
 
   Each glass is a 70x90 box: its outline (stroked in currentColor, with
@@ -56,6 +59,8 @@
   "wine" "var(--kit-wine, var(--fugu-kit-wine))"
   "sparkling" "var(--kit-yellow-top, var(--fugu-kit-yellow-top))"
   "cola" "var(--sear, var(--fugu-sear))"
+  "water" "var(--kit-water, var(--fugu-kit-water))"
+  "punch" "punch"
 }}
 {{- $g := index $glasses (lower (string .)) }}
 {{- if not $g }}
@@ -73,6 +78,8 @@
       {{- else }}{{ warnf "glass: unknown fill %q in %q" . $page.File.Path }}{{ end }}
     {{- end }}
   {{- end }}
+  {{- /* No fill, or none known: water, so every glass has a drink in it. */}}
+  {{- if not $fills }}{{ $fills = slice (index $colours "water") }}{{ end }}
   {{- $top := $g.top }}
   {{- $bottom := $g.bottom }}
   {{- $cx := $g.cx }}
@@ -80,12 +87,15 @@
   {{- $id := printf "glass-%s" (first 8 (md5 $page.RelPermalink)) }}
   {{- $ink := `fill:none;stroke:currentColor` }}
 <svg class="rcard-glass" viewBox="0 0 70 90" aria-hidden="true">
-  <defs><clipPath id="{{ $id }}"><path d="{{ $g.inside }}"/></clipPath></defs>
+  <defs><clipPath id="{{ $id }}"><path d="{{ $g.inside }}"/></clipPath>
+    {{- if in $fills "punch" }}
+    <linearGradient id="{{ $id }}-punch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--kit-punch, var(--fugu-kit-punch))"/><stop offset=".45" style="stop-color:var(--kit-punch, var(--fugu-kit-punch))"/><stop offset="1" style="stop-color:var(--kit-punch-bottom, var(--fugu-kit-punch-bottom))"/></linearGradient>
+    {{- end }}</defs>
   <g clip-path="url(#{{ $id }})">
     {{- with $fills }}
       {{- $h := div (sub $bottom $top) (float (len .)) }}
       {{- range $i, $fill := . }}
-    <rect x="0" y="{{ sub $bottom (mul $h (add $i 1)) }}" width="70" height="{{ $h }}" style="fill:{{ $fill | safeCSS }}"/>
+    <rect x="0" y="{{ sub $bottom (mul $h (add $i 1)) }}" width="70" height="{{ $h }}" style="fill:{{ if eq $fill "punch" }}url(#{{ $id }}-punch){{ else }}{{ $fill | safeCSS }}{{ end }}"/>
       {{- end }}
     {{- end }}
     {{- if eq $page.Params.garnish "fruit" }}
