@@ -33,6 +33,7 @@ cook_time: 25 min
 | `cuisine` | string, or a list | A chip on the card linking to its term page. Needs the `cuisine` taxonomy in the site config (below); without it, the chip is plain text. Only the first one shows on a card. |
 | `summary` | string | The text on the recipe's card, in place of the intro's first paragraph. |
 | `description` | string | The page's meta description and social preview text. Also the card text when there's no `summary`. Without either, both come from the intro. |
+| `seoTitle` | string | The page's `<title>` and meta title, in place of `title` (Blowfish's). |
 | `draft` | boolean | See below. |
 | `working_on` | string | See below. |
 | `pinned` | boolean | See below. |

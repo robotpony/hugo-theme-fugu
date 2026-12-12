@@ -55,7 +55,7 @@ hugo mod get github.com/robotpony/hugo-theme-fugu
 
 Fugu's `go.mod` requires the Blowfish it's tested against, so fetching Fugu by name brings that version. Git submodules work too (`theme = ["fugu", "blowfish"]`), without Go, but then the Blowfish version is yours to check; [getting-started.md](docs/getting-started.md#as-git-submodules) has both.
 
-Fugu is tested against Blowfish `295dae3` and Hugo 0.166.0, and needs at least Hugo 0.163.0. Use a Hugo inside the range Blowfish declares, or Hugo warns on every build.
+Fugu is tested against Blowfish v3.12.0 and Hugo 0.169.0, and needs at least Hugo 0.168.0. Use a Hugo inside the range Blowfish declares, or Hugo warns on every build.
 
 ## Docs
 

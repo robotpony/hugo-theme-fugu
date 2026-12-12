@@ -1,4 +1,4 @@
-// Override of themes/blowfish/assets/js/search.js (295dae3), with these
+// Override of themes/blowfish/assets/js/search.js (v3.12.0), with these
 // changes:
 // - executeQuery() stable-sorts results so pinned pages (frontmatter
 //   `pinned: true`, carried through by Fugu's layouts/_default/index.json

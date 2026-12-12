@@ -6,7 +6,7 @@ From an empty Hugo site to one working recipe page. This takes about ten minutes
 
 Fugu is an add-on for [Blowfish](https://github.com/nunocoracao/blowfish), not a standalone theme, so a site installs both. Install them as Hugo modules (recommended) or as git submodules.
 
-Use a Hugo version inside the range Blowfish declares (its `config.toml`, `module.hugoVersion`; for the Blowfish Fugu is tested against, 0.163.0–0.166.0). Outside it, Hugo prints a warning on every build.
+Use a Hugo version inside the range Blowfish declares (its `config.toml`, `module.hugoVersion`; for the Blowfish Fugu is tested against, 0.168.0–0.171.0). Outside it, Hugo prints a warning on every build.
 
 ### As Hugo modules (recommended)
 
@@ -46,7 +46,7 @@ hugo new site my-cookbook
 cd my-cookbook
 git init
 git submodule add https://github.com/nunocoracao/blowfish.git themes/blowfish
-git -C themes/blowfish checkout 295dae3
+git -C themes/blowfish checkout v3.12.0
 git submodule add https://github.com/robotpony/hugo-theme-fugu.git themes/fugu
 git submodule add https://github.com/robotpony/hugo-warped.git themes/hugo-warped
 git -C themes/hugo-warped checkout f1846ef

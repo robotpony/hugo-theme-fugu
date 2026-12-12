@@ -9,3 +9,6 @@ exampleSite/resources/
 
 # macOS Finder metadata.
 .DS_Store
+
+# Python bytecode from running the tools.
+__pycache__/

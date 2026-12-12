@@ -12,6 +12,7 @@ Notable changes to Fugu, newest first. Versions follow [semantic versioning](htt
 
 ### Changed
 
+- Moves to Blowfish v3.12.0 and Hugo 0.168.0 or newer (was `295dae3` and 0.163.0; CI builds with 0.169.0). Two of Fugu's copies take its changes: `render-link.html` gives every new-tab link `data-new-tab-note` ("opens in a new tab", read out by screen readers through Blowfish's visually hidden `::after`), and `head.html` takes a page's `<title>` from `seoTitle` when it has one.
 - A glass with no `fill`, or with only unknown keys, now holds water instead of drawing empty, so every drink shows some liquid.
 - The keep-screen-awake switch is a row in the ingredients gear's panel, after Scale and Units (`button.ing-switch`, `role="switch"`, `aria-checked`, in `.ing-config-group--awake`), not a sun button beside the gear, which looked too like it. The gear's label says so where the switch shows (`ingredient_options_awake`). A percentage page, which has no gear, keeps the sun button (`button.ing-awake`, now at the gear's place); `.ing-awake--alone` is gone. A site with `fugu.styles = false` styles `.ing-switch` itself.
 

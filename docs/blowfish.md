@@ -4,16 +4,16 @@ Fugu is an add-on for [Blowfish](https://github.com/nunocoracao/blowfish), not a
 
 ## Versions
 
-Fugu is built and tested against one Blowfish commit, **`295dae3`** (2026-09-13), which declares Hugo 0.163.0 to 0.166.0. Fugu's `theme.toml` asks for Hugo 0.163.0 or newer, and CI builds with 0.166.0.
+Fugu is built and tested against one Blowfish release, **v3.12.0** (2026-12-04, commit `2b03710`), which declares Hugo 0.168.0 to 0.171.0. Fugu's `theme.toml` asks for Hugo 0.168.0 or newer, and CI builds with 0.169.0.
 
 - With Hugo modules, Fugu's `go.mod` requires that Blowfish, so an install can't end up with an older one ([getting-started.md](getting-started.md)).
-- With submodules, nothing checks: check out `295dae3` in `themes/blowfish` yourself.
+- With submodules, nothing checks: check out `v3.12.0` in `themes/blowfish` yourself.
 
 A newer Blowfish may work, but Fugu's copies of its files (below) won't have its changes, and nothing warns about the gap. A Hugo outside Blowfish's range prints a warning on every build.
 
 ## The files Fugu replaces
 
-Hugo uses the first file it finds, site, then Fugu, then Blowfish, so each of these hides Blowfish's own. Fifteen are full copies of a Blowfish file with Fugu's changes; each says what changed in its opening comment. All of them match Blowfish `295dae3`.
+Hugo uses the first file it finds, site, then Fugu, then Blowfish, so each of these hides Blowfish's own. Fifteen are full copies of a Blowfish file with Fugu's changes; each says what changed in its opening comment. All of them match Blowfish v3.12.0.
 
 | File | What Fugu changes, and why |
 |---|---|
@@ -24,7 +24,7 @@ Hugo uses the first file it finds, site, then Fugu, then Blowfish, so each of th
 | `_default/rss.xml` | Drafts are left out of every feed, an empty feed has no `lastBuildDate` (which failed the build), and a blueprint's feed includes its parts and builds. |
 | `_default/_markup/render-heading.html` | Marks recipe sections for the scripts (ingredients, method, sidebar sections), renders an ingredient group label under an h2 as h3, names each "#" link for its section and shows it on keyboard focus, and leaves trailing vault tags off. |
 | `_default/_markup/render-image.html` | Every image is a `<figure>` the sidebar's photo viewer can take, with a 480px thumbnail and a display copy up to 1600px; SVG and GIF pass through. |
-| `_default/_markup/render-link.html` | Resolves `[[Title]]` links by page title, draws glossary links with their popover, and marks unresolved ones. Other links are written as given, and every http(s) link opens in a new tab. |
+| `_default/_markup/render-link.html` | Resolves `[[Title]]` links by page title, draws glossary links with their popover, and marks unresolved ones. Other links are written as given, and every http(s) link opens in a new tab, with Blowfish's screen-reader note that it does. |
 | `partials/head.html` | Bundles `fugu.css` between Blowfish's CSS and the site's `custom.css`; calls `partials/fonts.html`; one meta description per page, used by the Open Graph and Twitter tags too; a page's feed link points at its section's feed; loads the popover script and the script strings; and fixes `disableImageZoom`, which Blowfish never turned off. |
 | `partials/article-meta/basic.html` | The tags row: cuisine, principle, method and blueprint chips, plain tags worded as the cards word them, and no draft badge (the banner replaces it). The date and reading-time row is Blowfish's. |
 | `partials/article-pagination.html` | Previous and next as a divided section with labels and arrows, without dates. A blueprint's parts and builds get part navigation instead. |

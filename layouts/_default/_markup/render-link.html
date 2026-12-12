@@ -11,7 +11,11 @@
   hook (Hugo's embedded one) in two ways: relative paths and #fragment
   links aren't resolved through GetPage or resources, and every http(s)
   link opens in a new tab, as an .extlink, whatever
-  article.externalLinkForceNewTab says.
+  article.externalLinkForceNewTab says. As in Blowfish (v3.12.0), a
+  new-tab link carries data-new-tab-note, the translated "opens in a new
+  tab", which a visually hidden ::after in Blowfish's
+  assets/css/components/a11y.css reads out; as an attribute it stays out
+  of .Plain, .Summary, the search index, the feed and the word count.
 
   Glossary popover: a [[Term]] that resolves to a glossary entry renders
   as a .glossary-link, going to the entry, with a hover/focus popover
@@ -103,6 +107,6 @@
   {{- $isExternal := strings.HasPrefix $destination "http" -}}
   <a href="{{ $destination }}"
     {{- with .Title }} title="{{ . }}"{{ end }}
-    {{- if $isExternal }} class="extlink" rel="noopener noreferrer" target="_blank"{{ end -}}
+    {{- if $isExternal }} class="extlink" rel="noopener noreferrer" target="_blank" data-new-tab-note="{{ i18n "article.opens_new_tab" }}"{{ end -}}
   >{{ $text }}</a>
 {{- end -}}

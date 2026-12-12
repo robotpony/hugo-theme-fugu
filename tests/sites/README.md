@@ -1,6 +1,6 @@
 # Fixture sites
 
-Small Hugo sites that build against Fugu and Blowfish, for CI (`.github/workflows/build.yml`, Hugo 0.166.0, Blowfish `295dae3`) and for checking a change by hand.
+Small Hugo sites that build against Fugu and Blowfish, for CI (`.github/workflows/build.yml`, Hugo 0.169.0, Blowfish v3.12.0) and for checking a change by hand.
 
 - `recipes-only/`: the smallest site Fugu should support. One section, `recipes`, and one taxonomy, `tags` (no `cuisine`). Its `expect.txt` checks it has no empty blocks, zero counts, or dead links where `cuisine` and the other sections would be.
 - `everything/`: every optional part turned on: essays (including a reference essay), reference pages with a glossary, a dated log, `cuisine`, a principle tag, pinned pages, a formula diagram, flow diagrams (one row, and parallel rows in the body and the recipe sidebar), multi-component recipes, wiki links between them, and methods in the essay section's methods folder, with a blueprint folder (`rice-bowls/`: two parts, two builds and a draft one, a stack diagram, and further reading).
@@ -17,7 +17,7 @@ HUGO=/path/to/another/hugo python3 tests/check.py
 
 All three find the themes through `themesDir = "../../../.."`, the folder that holds `fugu/` and `blowfish/` side by side. That's `themes/` inside a site like Not a Chef, and the layout CI checks out. Or build one by hand from Fugu's root:
 
-Blowfish declares the Hugo versions it supports (`295dae3`: 0.163.0–0.166.0); outside that range Hugo warns about it. `check.py` and `install.py` fail a build on any warning but that one; by hand, `--panicOnWarning` fails on it too, so drop the flag on a newer Hugo and read the warnings yourself.
+Blowfish declares the Hugo versions it supports (v3.12.0: 0.168.0–0.171.0); outside that range Hugo warns about it. `check.py` and `install.py` fail a build on any warning but that one; by hand, `--panicOnWarning` fails on it too, so drop the flag on a newer Hugo and read the warnings yourself.
 
 ```sh
 hugo --source tests/sites/everything --panicOnWarning --destination /tmp/fugu-everything

@@ -2,10 +2,10 @@ module github.com/robotpony/hugo-theme-fugu
 
 go 1.22
 
-// The Blowfish commit Fugu is tested against (295dae3). A site importing
+// The Blowfish release Fugu is tested against (v3.12.0). A site importing
 // Fugu as a Hugo module gets at least this version; move it with CI's
 // BLOWFISH_REF and the Hugo range in CLAUDE.md.
-require github.com/nunocoracao/blowfish/v3 v3.6.1-0.20260913212648-295dae334547
+require github.com/nunocoracao/blowfish/v3 v3.12.0
 
 // hugo-warped's fence and glossary partials (f1846ef), imported in
 // hugo.toml. Move it with CI's HUGO_WARPED_REF, after running

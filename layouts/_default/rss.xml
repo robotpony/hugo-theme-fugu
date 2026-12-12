@@ -1,6 +1,6 @@
 {{- /*
   Full override of themes/blowfish/layouts/_default/rss.xml (Blowfish
-  295dae3). Four changes:
+  v3.12.0). Four changes:
 
   - Drafts are left out of every feed (home, section, and term), so a
     site that publishes drafts (buildDrafts) doesn't send half-finished
